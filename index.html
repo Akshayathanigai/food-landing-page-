@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+AU+QLD&family=Dancing+Script:wght@700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South Indian Food</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #fff8f0; color: #333; }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 40px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            transition: background 0.3s ease;
+        }
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.9);
+        }
+        nav .logo {
+            font-size: 1.5rem; font-weight: bold; color: #ff9800;
+            font-family: "Playwrite AU QLD", cursive;
+        }
+        nav ul {
+            list-style: none; display: flex; gap: 25px;
+        }
+        nav ul li a {
+            color: white; text-decoration: none; font-size: 1rem;
+            position: relative; transition: color 0.3s ease;
+        }
+        nav ul li a::after {
+            content: ''; position: absolute; width: 0%; height: 2px;
+            background: #ff9800; left: 0; bottom: -5px;
+            transition: width 0.3s ease;
+        }
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .landing {
+            position: relative;
+            height: 100vh;
+            background: url('ChatGPT Image Aug 9, 2025, 03_50_41 PM.png') no-repeat center center/cover;
+        }
+        .overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        .content {
+            position: relative; z-index: 2; max-width: 900px;
+            margin: auto; text-align: center; top: 40%; padding: 0 20px;
+        }
+        h1 {
+            font-size: 3rem; font-weight: 700;
+            animation: slideDown 1.5s ease-in-out, colorChange 5s infinite alternate;
+            color: white;
+            font-family: "Playwrite AU QLD", cursive;
+        }
+        p { margin-top: 10px; font-size: 1.2rem; color: #f9f9f9; }
+        .search-bar { margin-top: 20px; }
+        .search-bar input {
+            padding: 10px; width: 60%; border: none; border-radius: 30px;
+            outline: none; font-size: 1rem;
+        }
+
+        /* Sections */
+        section { padding: 60px 20px; text-align: center; }
+
+        /* Menu */
+        .menu h2 { font-size: 2rem; margin-bottom: 30px; color: #ff9800; }
+        .menu-items {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .menu-card {
+            background: white; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, opacity 0.5s ease;
+            opacity: 0; transform: translateY(30px);
+        }
+        .menu-card.show { opacity: 1; transform: translateY(0); }
+        .menu-card:hover { transform: translateY(-5px); }
+        .menu-card img { width: 100%; height: 200px; object-fit: cover; }
+        .details { padding: 15px; }
+        .price { color: #ff4500; font-weight: bold; }
+
+        /* Offers */
+        .offers { background: #fff3e0; }
+        .offers h2 { font-size: 2rem; margin-bottom: 30px; color: #e65100; }
+        .offer-card {
+            display: inline-block; background: white; padding: 20px; margin: 10px;
+            border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, opacity 0.5s ease;
+            opacity: 0; transform: translateY(30px);
+        }
+        .offer-card.show { opacity: 1; transform: translateY(0); }
+        .offer-card:hover { transform: scale(1.05); background: #ffe0b2; }
+
+        /* Location */
+        .location h2 { font-size: 2rem; margin-bottom: 20px; }
+        iframe {
+            width: 100%; height: 350px; border: none; border-radius: 15px;
+            opacity: 0; transform: translateY(30px); transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        iframe.show { opacity: 1; transform: translateY(0); }
+
+        /* Animations */
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes colorChange {
+            0% { color: #ff9800; }
+            25% { color: #ffd700; }
+            50% { color: #ff4500; }
+            75% { color: #ff6347; }
+            100% { color: #ffcc00; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ✅ Navbar -->
+    <nav id="navbar">
+        <div class="logo">Akshay ' S Taste Hub :)</div>
+        <ul>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#location">Location</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <div class="landing">
+        <div class="overlay"></div>
+        <div class="content">
+            <h1>Delicious South Indian Flavors</h1>
+            <p>Authentic taste, crafted with tradition</p>
+            <div class="search-bar">
+                <input type="text" id="search" placeholder="Search for your favorite dish...">
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu -->
+    <section class="menu" id="menu">
+        <h2>Our Menu</h2>
+        <div class="menu-items" id="menuList">
+            <div class="menu-card" data-name="Idli Sambar">
+                <img src="https://shwetainthekitchen.com/wp-content/uploads/2022/01/hotel-style-idli-sambar-chutney.jpg" alt="Idli">
+                <div class="details"><h3>Idli Sambar</h3><p class="price">₹50</p></div>
+            </div>
+            <div class="menu-card" data-name="Masala Dosa">
+                <img src="https://i.pinimg.com/736x/e8/dc/7f/e8dc7f0b59b8602ba30621dee3c6291c.jpg" alt="Dosa">
+                <div class="details"><h3>Masala Dosa</h3><p class="price">₹70</p></div>
+            </div>
+            <div class="menu-card" data-name="Biryani">
+                <img src="https://images.unsplash.com/photo-1701579231305-d84d8af9a3fd?fm=jpg&q=60&w=3000" alt="Biryani">
+                <div class="details"><h3>Biryani</h3><p class="price">₹150</p></div>
+            </div>
+            <div class="menu-card" data-name="Pongal">
+                <img src="https://i.pinimg.com/736x/38/90/7d/38907d97723bce44e0bbb4a6d5bd3e37.jpg" alt="Pongal">
+                <div class="details"><h3>Pongal</h3><p class="price">₹60</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers -->
+    <section class="offers" id="offers">
+        <h2>Special Offers</h2>
+        <div class="offer-card">Buy 1 Get 1 Free on Dosa</div>
+        <div class="offer-card">Free Drink with Meals above ₹200</div>
+        <div class="offer-card">Weekend Combo @ ₹299</div>
+    </section>
+
+    <!-- Location -->
+    <section class="location" id="location">
+        <h2>Find Us</h2>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18..."></iframe>
+    </section>
+
+    <script>
+        // Live Search Filter
+        document.getElementById('search').addEventListener('keyup', function() {
+            let searchValue = this.value.toLowerCase();
+            document.querySelectorAll('.menu-card').forEach(item => {
+                let name = item.getAttribute('data-name').toLowerCase();
+                item.style.display = name.includes(searchValue) ? 'block' : 'none';
+            });
+        });
+
+        // Scroll Animation
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.2 });
+        document.querySelectorAll('.menu-card, .offer-card, iframe').forEach(el => observer.observe(el));
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>
